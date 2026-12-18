@@ -57,7 +57,7 @@ class Sales extends BaseController
                 sale.status
             ')
             ->join('sale_item', 'sale.sale_id = sale_item.sale_id','left')
-            ->join('user', 'sale.handled_by_user = user.user_id','left')
+            ->join('user', 'user.username = sale.handled_by_user','left')
             ->groupBy('sale.sale_id')
             ->orderBy('sale.sale_date', 'DESC')
             ->limit(50);

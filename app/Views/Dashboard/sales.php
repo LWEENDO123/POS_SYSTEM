@@ -373,7 +373,11 @@
                   <td><?= esc($sale['items_count'] ?? $sale['items'] ?? 0) ?></td>
                   <td><?= esc($sale['total_amount']) ?></td>
                   <td><?= esc($sale['status']) ?></td>
-                  <td><button style="padding:6px 10px; border-radius:8px; border:none; background:#0A5741; color:#fff; cursor:pointer;">View</button></td>
+                  <td>
+                    <a href="<?= site_url('sales/view/' . $sale['sale_id']) ?>"
+                       onclick="openReceiptModal('<?= esc($sale['sale_id']) ?>'); return false;"
+                       style="display:inline-block; padding:6px 10px; border-radius:8px; background:#0A5741; color:#fff; text-decoration:none; cursor:pointer;">View</a>
+                  </td>
                 </tr>
               <?php endforeach; ?>
             <?php endif; ?>
@@ -464,6 +468,9 @@
   
 
   </div>
+
+  <!-- Receipt popup (modal) - shared partial -->
+  <?= view('Dashboard/_receipt_modal') ?>
 </body>
 
 
