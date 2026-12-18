@@ -48,6 +48,7 @@ $routes->post('newsales/remove', 'NewSalesController::removeFromCart');
 $routes->post('newsales/clear', 'NewSalesController::clearCart');
 $routes->post('newsales/checkout', 'NewSalesController::checkout');
 $routes->post('newsales/payment', 'NewSalesController::processPayment');
+$routes->get('newsales/payment_cancel', 'NewSalesController::cancelPayment');
 $routes->get('newsales/receipt/(:num)', 'NewSalesController::showReceipt/$1');
 $routes->get('newsales/receipts', 'NewSalesController::listReceipts');
 $routes->get('newsales/force_clear_pending', 'NewSalesController::forceClearPending');

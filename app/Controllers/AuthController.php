@@ -6,6 +6,7 @@ use  CodeIgniter\Model;
 use  App\Models\UserModel;
 
 class AuthController extends BaseController{
+    
     public function loginpage():string{
     $this->trace('loginpage', 'ENTER | render login form');
     return view('auth/login');
